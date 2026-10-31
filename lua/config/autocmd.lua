@@ -2,7 +2,7 @@ vim.api.nvim_create_autocmd('TextYankPost', {
     desc = 'Highlight when copying (yanking) text',
     group = vim.api.nvim_create_augroup('highlight-yank', { clear = true }),
     callback = function()
-        vim.highlight.on_yank()
+        vim.hl.hl_op()
     end,
 })
 
@@ -17,11 +17,11 @@ vim.api.nvim_create_autocmd("FileType", {
 
 vim.api.nvim_create_autocmd("FileType", {
     -- use conform to format instead of lsp
-    pattern = { "js", "ts", "vue", "json", "jsx", "tsx" },
+    pattern = { "javascript", "typescript", "vue", "json", "javascriptreact", "typescriptreact" },
     callback = function()
         vim.keymap.set("n", "<leader>lf", function()
             require("conform").format({
-                lsp_fallback = false, -- prevents vue_ls formatting
+                lsp_format = "never", -- prevents vue_ls formatting
             })
         end, { buffer = true })
     end,
