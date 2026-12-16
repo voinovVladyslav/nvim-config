@@ -11,6 +11,10 @@ return { {
                 json = { "prettier", },
                 typescriptreact = { "prettier", },
                 javascriptreact = { "prettier", },
+                terraform = { "tofu_fmt" },
+                ["terraform-vars"] = { "tofu_fmt" },
+                opentofu = { "tofu_fmt" },
+                ["opentofu-vars"] = { "tofu_fmt" },
             },
         })
     end

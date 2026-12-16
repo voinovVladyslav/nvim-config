@@ -30,6 +30,16 @@ return {
                 "toml",
             })
 
+            -- nvim has no built-in detection for .tofu / .tofuvars
+            vim.filetype.add({
+                extension = {
+                    tofu = "opentofu",
+                    tofuvars = "opentofu-vars",
+                },
+            })
+            -- reuse terraform parser for opentofu filetypes
+            vim.treesitter.language.register("terraform", { "opentofu", "opentofu-vars" })
+
             local max_filesize = 100 * 1024 -- 100 KB
 
             local function start(buf)

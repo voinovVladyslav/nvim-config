@@ -20,6 +20,7 @@ return {
                         'clangd',
                         'json-lsp',
                         'yaml-language-server',
+                        'tofu-ls',
                     }
 
                     local registry = require('mason-registry')
@@ -185,6 +186,12 @@ return {
             -- C
             -- indent width comes from .clang-format (~/.clang-format as global default)
             vim.lsp.enable('clangd')
+
+
+            -- terraform / opentofu
+            -- tofu_ls covers terraform, terraform-vars, opentofu, opentofu-vars
+            -- don't also enable terraformls, diagnostics would be duplicated
+            vim.lsp.enable('tofu_ls')
 
 
             -- json
