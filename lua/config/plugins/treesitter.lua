@@ -31,8 +31,10 @@ return {
             })
 
             -- nvim has no built-in detection for .tofu / .tofuvars
+            -- .tf is content-sniffed by nvim: empty/new file -> "tf" (TinyFugue), force terraform
             vim.filetype.add({
                 extension = {
+                    tf = "terraform",
                     tofu = "opentofu",
                     tofuvars = "opentofu-vars",
                 },
